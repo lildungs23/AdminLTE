@@ -1,0 +1,34 @@
+﻿@{
+    Layout = "_LayoutLogin";
+    ViewData["Title"] = "Login";
+}
+
+<div class="login-box">
+    <div class="card">
+        <div class="card-header">
+            MyApp
+        </div>
+        <div class="card-body">
+            <form method="post" asp-controller="Account" asp-action="Login">
+                <div class="input-group mb-3">
+                    <input type="text" name="username" class="form-control" placeholder="Username" required />
+                    <div class="input-group-append">
+                        <div class="input-group-text"><span class="fas fa-user"></span></div>
+                    </div>
+                </div>
+                <div class="input-group mb-3">
+                    <input type="password" name="password" class="form-control" placeholder="Password" required />
+                    <div class="input-group-append">
+                        <div class="input-group-text"><span class="fas fa-lock"></span></div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger mt-3 text-center">@ViewBag.Error</div>
+            }
+        </div>
+    </div>
+</div>
